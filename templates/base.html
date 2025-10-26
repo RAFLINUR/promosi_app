@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Promosi App - Platform untuk mempromosikan produk dan jasa secara digital." />
+  <meta name="theme-color" content="#4b6cb7" />
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" />
+
+  <title>{% block title %}Promosi App{% endblock %}</title>
+
+  <!-- CSS Utama -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Tambahan CSS khusus halaman -->
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- ====== HEADER / NAVBAR ====== -->
+  <header class="site-header">
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">🌐 <span>Promosi</span>App</a>
+  </div>
+  <div class="nav-right">
+    <a href="/">Beranda</a>
+    {% if current_user.is_authenticated %}
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout" class="btn-logout">Logout</a>
+    {% else %}
+      <a href="/login">Login</a>
+      <a href="/register">Daftar</a>
+    {% endif %}
+  </div>
+</nav>
+
+  </header>
+
+  <!-- ====== KONTEN UTAMA ====== -->
+  <main class="container" role="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrapper" aria-live="polite" role="alert">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="site-footer">
+    <p>&copy; {{ current_year | default(2025) }} <strong>Promosi App</strong>. Semua hak dilindungi.</p>
+  </footer>
+
+  <!-- ====== SCRIPT TAMBAHAN (opsional) ====== -->
+  {% block scripts %}
+  <script>
+    // Efek animasi fade-in pada halaman
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.style.opacity = 0;
+      setTimeout(() => {
+        document.body.style.transition = 'opacity 0.6s ease';
+        document.body.style.opacity = 1;
+      }, 100);
+    });
+  </script>
+  {% endblock %}
+</body>
+</html>

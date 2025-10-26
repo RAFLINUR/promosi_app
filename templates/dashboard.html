@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — Promosi App{% endblock %}
+
+{% block head %}
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="Ringkasan akun dan aktivitas promosi Anda." />
+{% endblock %}
+
+{% block content %}
+  <!-- ====== DASHBOARD ====== -->
+  <section class="dashboard" aria-labelledby="judul-dashboard">
+    <!-- Header Dashboard -->
+    <header class="dashboard__header">
+      <h1 id="judul-dashboard" class="dashboard__title">Dashboard</h1>
+      <p class="dashboard__greeting">
+        Halo,
+        {% if current_user.is_authenticated %}
+          {{ current_user.name or current_user.username }}
+        {% else %}
+          Pengunjung
+        {% endif %}!
+      </p>
+    </header>
+
+    <!-- Ringkasan Statistik -->
+    <section class="stats" aria-labelledby="ringkasan">
+      <h2 id="ringkasan" class="sr-only">Ringkasan</h2>
+      <ul class="stats__grid" role="list">
+        <li class="card card--stat">
+          <p class="card__label">Total Produk</p>
+          <p class="card__value">{{ total_products | default(0) }}</p>
+        </li>
+
+        <li class="card card--stat">
+          <p class="card__label">Kunjungan Bulan Ini</p>
+          <p class="card__value">{{ monthly_visits | default(0) }}</p>
+        </li>
+
+        <li class="card card--stat">
+          <p class="card__label">Konversi</p>
+          <p class="card__value">
+            {{ conversion_rate | default(0) }}<span class="card__suffix">%</span>
+          </p>
+        </li>
+
+        <li class="card card--stat">
+          <p class="card__label">Promosi Aktif</p>
+          <p class="card__value">{{ active_promotions | default(0) }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Tindakan Cepat -->
+    <section class="actions" aria-labelledby="tindakan-cepat">
+      <h2 id="tindakan-cepat" class="sr-only">Tindakan Cepat</h2>
+      <div class="actions__row">
+        <a class="btn btn-primary" href="{{ url_for('index') }}">
+          Tambah Produk/Jasa
+        </a>
+        <a class="btn btn-outline" href="{{ url_for('index') }}">
+          Kelola Promosi
+        </a>
+        <a class="btn btn-outline" href="{{ url_for('index') }}">
+          Pengaturan
+        </a>
+      </div>
+    </section>
+
+    <!-- Daftar Terbaru -->
+    <section class="list" aria-labelledby="terbaru">
+      <h2 id="terbaru" class="section__title">Terbaru</h2>
+
+      {% if items is defined and items %}
+        <ul class="list__items" role="list">
+          {% for item in items %}
+            <li class="item">
+              <div class="item__main">
+                <h3 class="item__title">{{ item.title }}</h3>
+                <p class="item__meta">{{ item.created_at or item.date_created or '—' }}</p>
+              </div>
+              <div class="item__actions">
+                <a class="link" href="{{ url_for('index') }}">Lihat</a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="empty">
+          <p class="empty__text">Belum ada item untuk ditampilkan.</p>
+          <a class="btn btn-primary" href="{{ url_for('index') }}">
+            Buat yang pertama
+          </a>
+        </div>
+      {% endif %}
+    </section>
+  </section>
+{% endblock %}

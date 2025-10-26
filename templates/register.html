@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Daftar — Promosi App{% endblock %}
+
+{% block head %}
+  <meta name="description" content="Daftar untuk membuat akun di Promosi App dan mulai kelola promosi produk Anda.">
+{% endblock %}
+
+{% block content %}
+  <section class="auth" aria-labelledby="judul-daftar">
+    <div class="auth__container">
+      <h1 id="judul-daftar" class="auth__title">Buat Akun Baru</h1>
+      <p class="auth__subtitle">Isi formulir di bawah untuk membuat akun baru Anda.</p>
+
+      <form method="post" action="{{ url_for('register') }}" class="form" novalidate>
+        {% if form is defined and form.csrf_token %}
+          {{ form.csrf_token }}
+        {% elif csrf_token is defined %}
+          {{ csrf_token() }}
+        {% endif %}
+
+        <div class="field">
+          <label for="username" class="label">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            class="input"
+            placeholder="Masukkan username"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="field">
+          <label for="email" class="label">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="input"
+            placeholder="Masukkan email aktif"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="field">
+          <label for="password" class="label">Kata Sandi</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="input"
+            placeholder="Minimal 8 karakter"
+            required
+            minlength="8"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <div class="field">
+          <label for="confirm_password" class="label">Konfirmasi Kata Sandi</label>
+          <input
+            id="confirm_password"
+            name="confirm_password"
+            type="password"
+            class="input"
+            placeholder="Ulangi kata sandi"
+            required
+            minlength="8"
+            autocomplete="new-password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Daftar Sekarang</button>
+      </form>
+
+      <p class="auth__foot">
+        Sudah punya akun?
+        <a class="link" href="{{ url_for('login') }}">Masuk di sini</a>
+      </p>
+    </div>
+  </section>
+{% endblock %}

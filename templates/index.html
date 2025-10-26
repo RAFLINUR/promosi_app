@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Beranda — Promosi App{% endblock %}
+
+{% block head %}
+  <meta name="description" content="Promosi App membantu menampilkan dan mempromosikan jasa atau produk Anda dengan mudah dan elegan." />
+{% endblock %}
+
+{% block content %}
+  <!-- ====== HERO SECTION ====== -->
+  <section class="hero" aria-labelledby="judul-beranda">
+    <div class="hero__container">
+      <h1 id="judul-beranda" class="hero__title">
+        Selamat Datang di <span class="brand">Promosi App</span>
+      </h1>
+      <p class="hero__subtitle">
+        Platform sederhana untuk menampilkan dan mempromosikan produk atau jasa kamu.
+      </p>
+
+      <div class="hero__actions">
+        {% if current_user.is_authenticated %}
+          <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Buka Dashboard</a>
+        {% else %}
+          <a class="btn btn-primary" href="{{ url_for('register') }}">Daftar Sekarang</a>
+          <a class="btn btn-outline" href="{{ url_for('login') }}">Masuk</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FITUR UNGGULAN ====== -->
+  <section class="features" aria-labelledby="fitur-unggulan">
+    <div class="container">
+      <h2 id="fitur-unggulan" class="section__title">Fitur Unggulan</h2>
+      <ul class="features__grid" role="list">
+        <li class="card">
+          <div class="card__icon">💼</div>
+          <h3 class="card__title">Profil Produk</h3>
+          <p class="card__text">
+            Buat halaman cantik untuk setiap produk atau jasa kamu, lengkap dengan deskripsi dan gambar.
+          </p>
+        </li>
+
+        <li class="card">
+          <div class="card__icon">🚀</div>
+          <h3 class="card__title">Promosi Mudah</h3>
+          <p class="card__text">
+            Bagikan tautan promosi ke media sosial hanya dengan satu klik.
+          </p>
+        </li>
+
+        <li class="card">
+          <div class="card__icon">📊</div>
+          <h3 class="card__title">Analitik Sederhana</h3>
+          <p class="card__text">
+            Pantau performa promosi kamu dengan tampilan data yang mudah dipahami.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}
